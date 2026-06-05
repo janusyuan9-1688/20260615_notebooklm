@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>n8n 自動化教學實作計畫</title>
+    <meta
+      name="description"
+      content="從 n8n 架設、Google API 串接、案例練習到 GitHub 發佈的完整教學網站計畫。"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#home">n8n 教學網站</a>
+      <nav aria-label="主要導覽">
+        <a href="#roadmap">路線圖</a>
+        <a href="#setup">架設</a>
+        <a href="#google-api">Google API</a>
+        <a href="#practice">案例</a>
+        <a href="#publish">GitHub</a>
+      </nav>
+    </header>
+
+    <main id="home">
+      <section class="hero">
+        <div class="hero__content">
+          <p class="eyebrow">從零開始到可公開展示</p>
+          <h1>n8n 自動化教學實作計畫書</h1>
+          <p>
+            這份網站把學習順序、實作任務、案例練習和發佈流程整理成可執行的專案藍圖，
+            適合用來一邊教學、一邊累積作品集。
+          </p>
+          <div class="hero__actions">
+            <a class="button button--primary" href="#roadmap">查看計畫</a>
+            <a class="button" href="#practice">開始案例練習</a>
+          </div>
+        </div>
+        <div class="workflow-preview" aria-label="n8n 工作流程示意">
+          <div class="node node--trigger">Webhook</div>
+          <div class="line"></div>
+          <div class="node node--google">Google Sheets</div>
+          <div class="line"></div>
+          <div class="node node--action">Email / Slack</div>
+        </div>
+      </section>
+
+      <section id="roadmap" class="section">
+        <div class="section__heading">
+          <p class="eyebrow">Implementation Plan</p>
+          <h2>六階段實作路線圖</h2>
+        </div>
+        <div class="timeline">
+          <article>
+            <span>01</span>
+            <h3>需求與網站架構</h3>
+            <p>定義教學對象、課程章節、案例難度、網站導覽與每頁內容格式。</p>
+          </article>
+          <article>
+            <span>02</span>
+            <h3>n8n 環境架設</h3>
+            <p>完成本機 Docker、雲端 VPS 或 n8n Cloud 的安裝流程與安全設定。</p>
+          </article>
+          <article>
+            <span>03</span>
+            <h3>Google API 建立</h3>
+            <p>建立 Google Cloud 專案、啟用 API、設定 OAuth 憑證並串接 n8n。</p>
+          </article>
+          <article>
+            <span>04</span>
+            <h3>案例練習</h3>
+            <p>設計從簡到難的自動化案例，包含表單、試算表、通知與排程。</p>
+          </article>
+          <article>
+            <span>05</span>
+            <h3>網站開發</h3>
+            <p>建立教學頁面、範例卡片、步驟清單與可下載 workflow JSON。</p>
+          </article>
+          <article>
+            <span>06</span>
+            <h3>GitHub 發佈</h3>
+            <p>初始化 Git、建立 README、推送 GitHub 並部署到 GitHub Pages。</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="setup" class="section section--split">
+        <div>
+          <p class="eyebrow">n8n Setup</p>
+          <h2>最初架設 n8n</h2>
+          <p>
+            建議教學先以 Docker Compose 當主要版本，因為它最容易展示資料保存、環境變數、
+            反向代理與未來部署延伸。
+          </p>
+        </div>
+        <ol class="steps">
+          <li>安裝 Docker Desktop，確認 `docker compose version` 可正常執行。</li>
+          <li>建立 `docker-compose.yml`，設定 `N8N_HOST`、`N8N_PROTOCOL`、`WEBHOOK_URL`。</li>
+          <li>使用 volume 保存 `/home/node/.n8n`，避免重啟後資料消失。</li>
+          <li>本機先用 `http://localhost:5678` 測試，正式環境再加 HTTPS 與網域。</li>
+          <li>建立第一個 Manual Trigger workflow，確認執行紀錄與節點輸出。</li>
+        </ol>
+      </section>
+
+      <section id="google-api" class="section section--split">
+        <div>
+          <p class="eyebrow">Google API</p>
+          <h2>建立 Google API 與 n8n 憑證</h2>
+          <p>
+            Google 串接是 n8n 教學的核心章節，建議先做 Google Sheets，再延伸 Gmail、
+            Calendar、Drive。
+          </p>
+        </div>
+        <ol class="steps">
+          <li>前往 Google Cloud Console 建立專案，例如 `n8n-training-lab`。</li>
+          <li>啟用 Google Sheets API、Google Drive API，依案例再啟用 Gmail API。</li>
+          <li>設定 OAuth consent screen，測試階段加入自己的 Google 帳號為測試使用者。</li>
+          <li>建立 OAuth Client ID，類型選 Web application。</li>
+          <li>把 n8n 產生的 OAuth Redirect URL 貼到 Google 憑證允許清單。</li>
+          <li>回到 n8n 新增 Google credential，完成授權後建立讀寫試算表 workflow。</li>
+        </ol>
+      </section>
+
+      <section id="practice" class="section">
+        <div class="section__heading">
+          <p class="eyebrow">Practice Cases</p>
+          <h2>案例練習規劃</h2>
+        </div>
+        <div class="case-grid">
+          <article class="case-card">
+            <h3>表單資料寫入 Sheets</h3>
+            <p>Webhook 接收表單資料，清洗欄位後新增到 Google Sheets。</p>
+            <button data-case="case-1">查看任務</button>
+          </article>
+          <article class="case-card">
+            <h3>每日報表 Email</h3>
+            <p>Cron 排程抓取試算表資料，整理摘要並寄出 Gmail。</p>
+            <button data-case="case-2">查看任務</button>
+          </article>
+          <article class="case-card">
+            <h3>客戶名單自動分類</h3>
+            <p>依欄位條件判斷優先級，寫回 Sheets 並送出通知。</p>
+            <button data-case="case-3">查看任務</button>
+          </article>
+          <article class="case-card">
+            <h3>AI 內容草稿流程</h3>
+            <p>輸入主題後產生文章草稿，存到 Google Docs 或寄給審稿者。</p>
+            <button data-case="case-4">查看任務</button>
+          </article>
+        </div>
+        <aside class="case-detail" id="caseDetail" aria-live="polite">
+          選擇一個案例查看實作任務。
+        </aside>
+      </section>
+
+      <section id="publish" class="section section--split">
+        <div>
+          <p class="eyebrow">Publish</p>
+          <h2>發佈到 GitHub</h2>
+          <p>
+            網站第一版可用 GitHub Pages 發佈。等內容變多後，再改成 Astro、Next.js 或其他
+            靜態網站產生器也很自然。
+          </p>
+        </div>
+        <div class="command-panel">
+          <code>git init</code>
+          <code>git add .</code>
+          <code>git commit -m "Build n8n tutorial website"</code>
+          <code>git branch -M main</code>
+          <code>git remote add origin https://github.com/USER/REPO.git</code>
+          <code>git push -u origin main</code>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>n8n 教學網站第一版：規劃、實作、練習、發佈。</p>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>

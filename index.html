@@ -3,178 +3,558 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>n8n 自動化教學實作計畫</title>
+    <title>NotebookLM 互動教學與實戰指南</title>
     <meta
       name="description"
-      content="從 n8n 架設、Google API 串接、案例練習到 GitHub 發佈的完整教學網站計畫。"
+      content="探索 Google NotebookLM 核心功能，包含免費與企業版詳細比較，以及幻覺測試、學生考試準備、上班族會議記錄三大場景的互動式模擬練習。"
     />
     <link rel="stylesheet" href="styles.css" />
+    <!-- Google Fonts Outfit & Noto Sans TC -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Noto+Sans+TC:wght@300;400;500;700;900&display=swap" rel="stylesheet" />
   </head>
   <body>
     <header class="topbar">
-      <a class="brand" href="#home">n8n 教學網站</a>
+      <a class="brand" href="#home">NotebookLM 指南</a>
       <nav aria-label="主要導覽">
-        <a href="#roadmap">路線圖</a>
-        <a href="#setup">架設</a>
-        <a href="#google-api">Google API</a>
-        <a href="#practice">案例</a>
-        <a href="#publish">GitHub</a>
+        <a href="#features">核心功能</a>
+        <a href="#comparison">版本比較</a>
+        <a href="#scenarios">場景實戰</a>
+        <a href="#publish">GitHub 發佈</a>
       </nav>
     </header>
 
     <main id="home">
+      <!-- Hero Section -->
       <section class="hero">
         <div class="hero__content">
-          <p class="eyebrow">從零開始到可公開展示</p>
-          <h1>n8n 自動化教學實作計畫書</h1>
+          <p class="eyebrow">專為學習與工作打造的 AI 筆記神器</p>
+          <h1>釋放文獻潛力<br><span class="solid-brand-text">NotebookLM 互動教學</span></h1>
           <p>
-            這份網站把學習順序、實作任務、案例練習和發佈流程整理成可執行的專案藍圖，
-            適合用來一邊教學、一邊累積作品集。
+            NotebookLM 是 Google 開發的「來源導向」AI 助理。不同於一般會胡言亂語的 AI，它只依據你上傳的資料回答，並提供精準的引文標記。
           </p>
           <div class="hero__actions">
-            <a class="button button--primary" href="#roadmap">查看計畫</a>
-            <a class="button" href="#practice">開始案例練習</a>
+            <a class="button button--primary" href="#scenarios">開始互動練習</a>
+            <a class="button" href="#comparison">比較免費與企業版</a>
           </div>
         </div>
-        <div class="workflow-preview" aria-label="n8n 工作流程示意">
-          <div class="node node--trigger">Webhook</div>
-          <div class="line"></div>
-          <div class="node node--google">Google Sheets</div>
-          <div class="line"></div>
-          <div class="node node--action">Email / Slack</div>
+        <div class="hero__visual">
+          <div class="notebook-container">
+            <div class="notebook-header">
+              <span class="dot"></span>
+              <span class="dot"></span>
+              <span class="dot"></span>
+              <span class="notebook-title">我的研究筆記.pdf</span>
+            </div>
+            <div class="notebook-body">
+              <div class="source-list">
+                <div class="source-item active">📁 歷史檔案.txt (已載入)</div>
+                <div class="source-item">🔗 專案規格網址 (已載入)</div>
+              </div>
+              <div class="chat-preview">
+                <div class="chat-bubble user">這間公司的創辦人是誰？</div>
+                <div class="chat-bubble ai">
+                  根據歷史檔案，創辦人為王大明 <span class="citation-badge" title="點擊查看來源">1</span>，他於 2018 年創立該公司。
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
-      <section id="roadmap" class="section">
+      <!-- Features Section -->
+      <section id="features" class="section">
         <div class="section__heading">
-          <p class="eyebrow">Implementation Plan</p>
-          <h2>六階段實作路線圖</h2>
+          <p class="eyebrow">Studio Workspace</p>
+          <h2>NotebookLM 工作室功能</h2>
+          <p>NotebookLM 內建的強大「工作室」格式生成器，一鍵將來源轉化為九大實用知識產物。</p>
         </div>
-        <div class="timeline">
-          <article>
-            <span>01</span>
-            <h3>需求與網站架構</h3>
-            <p>定義教學對象、課程章節、案例難度、網站導覽與每頁內容格式。</p>
-          </article>
-          <article>
-            <span>02</span>
-            <h3>n8n 環境架設</h3>
-            <p>完成本機 Docker、雲端 VPS 或 n8n Cloud 的安裝流程與安全設定。</p>
-          </article>
-          <article>
-            <span>03</span>
-            <h3>Google API 建立</h3>
-            <p>建立 Google Cloud 專案、啟用 API、設定 OAuth 憑證並串接 n8n。</p>
-          </article>
-          <article>
-            <span>04</span>
-            <h3>案例練習</h3>
-            <p>設計從簡到難的自動化案例，包含表單、試算表、通知與排程。</p>
-          </article>
-          <article>
-            <span>05</span>
-            <h3>網站開發</h3>
-            <p>建立教學頁面、範例卡片、步驟清單與可下載 workflow JSON。</p>
-          </article>
-          <article>
-            <span>06</span>
-            <h3>GitHub 發佈</h3>
-            <p>初始化 Git、建立 README、推送 GitHub 並部署到 GitHub Pages。</p>
-          </article>
+        
+        <div class="studio-panel-mockup">
+          <div class="studio-panel-header">
+            <h3>工作室</h3>
+            <div class="grid-layout-icon">
+              <span></span><span></span><span></span><span></span>
+            </div>
+          </div>
+          <div class="studio-grid">
+            <!-- Card 1: 語音摘要 -->
+            <div class="studio-card active" data-feature="audio-overview" style="--card-bg: #EEF2FF; --icon-color: #4F46E5;">
+              <div class="studio-card-header">
+                <div class="card-left">
+                  <div class="icon-wrapper">
+                    <span class="custom-icon">🎙️</span>
+                  </div>
+                  <span class="card-name">語音摘要</span>
+                </div>
+                <div class="chevron-circle">❯</div>
+              </div>
+              <div class="studio-card-details">
+                <p class="preview-desc">將你上傳的所有複雜文件、簡報與網頁，一鍵轉換成生動的英文雙人對話 Podcast。兩位主持人會自動對談，以淺顯易懂的對話梳理龐大概念，非常適合在通勤或放鬆時聆聽學習。</p>
+                <div class="preview-meta">
+                  <span>📁 <strong>支援輸入：</strong>PDF、Google 文件、Google 簡報、網址、純文字、YouTube 影片</span>
+                  <span>💡 <strong>最佳應用：</strong>論文導讀、長文速讀、觀點碰撞</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card 2: 簡報 (Beta) -->
+            <div class="studio-card" data-feature="presentation" style="--card-bg: #FCF9E9; --icon-color: #8C782E;">
+              <div class="studio-card-header">
+                <div class="card-left">
+                  <div class="icon-wrapper">
+                    <span class="custom-icon">💻</span>
+                  </div>
+                  <span class="card-name">簡報</span>
+                  <span class="beta-badge">Beta 版</span>
+                </div>
+                <div class="chevron-circle">❯</div>
+              </div>
+              <div class="studio-card-details">
+                <p class="preview-desc">自動將你上傳的各類素材提煉成結構清晰的簡報大綱與投影片草稿。能幫你自動規劃章節邏輯、標題焦點與核心條列點，加速簡報製作流程。</p>
+                <div class="preview-meta">
+                  <span>📁 <strong>支援輸入：</strong>PDF、Google 文件、手冊、企劃書、筆記、YouTube 影片</span>
+                  <span>💡 <strong>最佳應用：</strong>工作匯報大綱、讀書會導讀簡報、提案草底</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card 3: 影片摘要 -->
+            <div class="studio-card" data-feature="video-summary" style="--card-bg: #EAF7F2; --icon-color: #2D7A5F;">
+              <div class="studio-card-header">
+                <div class="card-left">
+                  <div class="icon-wrapper">
+                    <span class="custom-icon">📹</span>
+                  </div>
+                  <span class="card-name">影片摘要</span>
+                </div>
+                <div class="chevron-circle">❯</div>
+              </div>
+              <div class="studio-card-details">
+                <p class="preview-desc">只需貼上 YouTube 影片網址，即可藉由 AI 分析影片的語音逐字稿，為您快速產出時間軸摘要、講者核心論點以及重要數據整理，免去看完長影片的時間。</p>
+                <div class="preview-meta">
+                  <span>📁 <strong>支援輸入：</strong>YouTube 影片連結、影片旁白逐字稿文字檔</span>
+                  <span>💡 <strong>最佳應用：</strong>線上課程速讀、產品發佈會重點整理、訪談節目分析</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card 4: 心智圖 -->
+            <div class="studio-card" data-feature="mind-map" style="--card-bg: #FAF2FA; --icon-color: #8C2E8C;">
+              <div class="studio-card-header">
+                <div class="card-left">
+                  <div class="icon-wrapper">
+                    <span class="custom-icon">🌿</span>
+                  </div>
+                  <span class="card-name">心智圖</span>
+                </div>
+                <div class="chevron-circle">❯</div>
+              </div>
+              <div class="studio-card-details">
+                <p class="preview-desc">分析複雜知識網絡，自動輸出層級分明、前後連貫的心智圖大綱。將零散的概念或複雜的學科架構轉換為樹狀拓撲關係，讓大腦一眼看懂關鍵聯繫。</p>
+                <div class="preview-meta">
+                  <span>📁 <strong>支援輸入：</strong>書籍章節、研究報告、複雜法規、教學手冊</span>
+                  <span>💡 <strong>最佳應用：</strong>學科備考、專案結構規劃、複雜系統梳理</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card 5: 報告 -->
+            <div class="studio-card" data-feature="report" style="--card-bg: #FAF6ED; --icon-color: #8C6A2E;">
+              <div class="studio-card-header">
+                <div class="card-left">
+                  <div class="icon-wrapper">
+                    <span class="custom-icon">📝</span>
+                  </div>
+                  <span class="card-name">報告</span>
+                </div>
+                <div class="chevron-circle">❯</div>
+              </div>
+              <div class="studio-card-details">
+                <p class="preview-desc">基於你提供的多重來源文獻，自動撰寫出邏輯完整、格式規範的分析報告。它會主動分章節彙整事實，並確保每一點論述皆能在來源中找到依據。</p>
+                <div class="preview-meta">
+                  <span>📁 <strong>支援輸入：</strong>市調原始數據、多篇學術論文、內部專案紀錄</span>
+                  <span>💡 <strong>最佳應用：</strong>行業調查報告、學術文獻綜述、決策分析提案</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card 6: 學習卡 -->
+            <div class="studio-card" data-feature="flashcards" style="--card-bg: #FAF1F1; --icon-color: #8C2E2E;">
+              <div class="studio-card-header">
+                <div class="card-left">
+                  <div class="icon-wrapper">
+                    <span class="custom-icon">🎴</span>
+                  </div>
+                  <span class="card-name">學習卡</span>
+                </div>
+                <div class="chevron-circle">❯</div>
+              </div>
+              <div class="studio-card-details">
+                <p class="preview-desc">從文獻中自動提取出核心專有名詞、定義與公式，生成可供背誦的雙面卡片（正面問題、背面解答與解釋），大幅度提升主動回想的學習效率。</p>
+                <div class="preview-meta">
+                  <span>📁 <strong>支援輸入：</strong>教科書 PDF、課堂筆記、考試大綱</span>
+                  <span>💡 <strong>最佳應用：</strong>語言單字背誦、醫學/法學名詞記憶、期末考複習</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card 7: 測驗 -->
+            <div class="studio-card" data-feature="quiz" style="--card-bg: #EBF7FC; --icon-color: #2E788C;">
+              <div class="studio-card-header">
+                <div class="card-left">
+                  <div class="icon-wrapper">
+                    <span class="custom-icon">❓</span>
+                  </div>
+                  <span class="card-name">測驗</span>
+                </div>
+                <div class="chevron-circle">❯</div>
+              </div>
+              <div class="studio-card-details">
+                <p class="preview-desc">依據提供的內容，自動出題（多選題或問答題），並在作答後給出詳細的邏輯解釋與來源對照，是驗收自我學習成效的最佳工具。</p>
+                <div class="preview-meta">
+                  <span>📁 <strong>支援輸入：</strong>教學講義、專業論文、企業教育訓練手冊</span>
+                  <span>💡 <strong>最佳應用：</strong>自測學習成效、模擬考試題庫、新員工培訓驗收</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card 8: 資訊圖表 (Beta) -->
+            <div class="studio-card" data-feature="infographics" style="--card-bg: #FAF1F7; --icon-color: #8C2E6A;">
+              <div class="studio-card-header">
+                <div class="card-left">
+                  <div class="icon-wrapper">
+                    <span class="custom-icon">📊</span>
+                  </div>
+                  <span class="card-name">資訊圖表</span>
+                  <span class="beta-badge">Beta 版</span>
+                </div>
+                <div class="chevron-circle">❯</div>
+              </div>
+              <div class="studio-card-details">
+                <p class="preview-desc">將密密麻麻的文字資料或歷史年表，結構化提取為時間線、數據指標對比、流程圖大綱，讓資訊呈現更具視覺化和直覺性。</p>
+                <div class="preview-meta">
+                  <span>📁 <strong>支援輸入：</strong>歷史紀實、年度財務報表、產品規格表</span>
+                  <span>💡 <strong>最佳應用：</strong>時間軸大綱設計、重要數據指標對齊、社群視覺素材規劃</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card 9: 資料表 -->
+            <div class="studio-card" data-feature="data-table" style="--card-bg: #EEF2FA; --icon-color: #2E4A8C;">
+              <div class="studio-card-header">
+                <div class="card-left">
+                  <div class="icon-wrapper">
+                    <span class="custom-icon">📅</span>
+                  </div>
+                  <span class="card-name">資料表</span>
+                </div>
+                <div class="chevron-circle">❯</div>
+              </div>
+              <div class="studio-card-details">
+                <p class="preview-desc">能自動從非結構化的文章、雜亂的訪談逐字稿中提取實體、屬性或數字，彙整成井然有序的表格結構（如人名-任務-截止日，或產品-規格-價格）。</p>
+                <div class="preview-meta">
+                  <span>📁 <strong>支援輸入：</strong>會議記錄逐字稿、混亂的郵件往返、未整理的規格筆記</span>
+                  <span>💡 <strong>最佳應用：</strong>競品分析表生成、專案任務矩陣提取、財務數據表彙整</span>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
-      <section id="setup" class="section section--split">
-        <div>
-          <p class="eyebrow">n8n Setup</p>
-          <h2>最初架設 n8n</h2>
-          <p>
-            建議教學先以 Docker Compose 當主要版本，因為它最容易展示資料保存、環境變數、
-            反向代理與未來部署延伸。
-          </p>
-        </div>
-        <ol class="steps">
-          <li>安裝 Docker Desktop，確認 `docker compose version` 可正常執行。</li>
-          <li>建立 `docker-compose.yml`，設定 `N8N_HOST`、`N8N_PROTOCOL`、`WEBHOOK_URL`。</li>
-          <li>使用 volume 保存 `/home/node/.n8n`，避免重啟後資料消失。</li>
-          <li>本機先用 `http://localhost:5678` 測試，正式環境再加 HTTPS 與網域。</li>
-          <li>建立第一個 Manual Trigger workflow，確認執行紀錄與節點輸出。</li>
-        </ol>
-      </section>
-
-      <section id="google-api" class="section section--split">
-        <div>
-          <p class="eyebrow">Google API</p>
-          <h2>建立 Google API 與 n8n 憑證</h2>
-          <p>
-            Google 串接是 n8n 教學的核心章節，建議先做 Google Sheets，再延伸 Gmail、
-            Calendar、Drive。
-          </p>
-        </div>
-        <ol class="steps">
-          <li>前往 Google Cloud Console 建立專案，例如 `n8n-training-lab`。</li>
-          <li>啟用 Google Sheets API、Google Drive API，依案例再啟用 Gmail API。</li>
-          <li>設定 OAuth consent screen，測試階段加入自己的 Google 帳號為測試使用者。</li>
-          <li>建立 OAuth Client ID，類型選 Web application。</li>
-          <li>把 n8n 產生的 OAuth Redirect URL 貼到 Google 憑證允許清單。</li>
-          <li>回到 n8n 新增 Google credential，完成授權後建立讀寫試算表 workflow。</li>
-        </ol>
-      </section>
-
-      <section id="practice" class="section">
+      <!-- Comparison Section -->
+      <section id="comparison" class="section">
         <div class="section__heading">
-          <p class="eyebrow">Practice Cases</p>
-          <h2>案例練習規劃</h2>
+          <p class="eyebrow">Version Comparison</p>
+          <h2>免費版 vs 企業/付費版差異</h2>
+          <p>根據您的使用範疇與資料安全需求，選擇最適合的方案。</p>
         </div>
-        <div class="case-grid">
-          <article class="case-card">
-            <h3>表單資料寫入 Sheets</h3>
-            <p>Webhook 接收表單資料，清洗欄位後新增到 Google Sheets。</p>
-            <button data-case="case-1">查看任務</button>
-          </article>
-          <article class="case-card">
-            <h3>每日報表 Email</h3>
-            <p>Cron 排程抓取試算表資料，整理摘要並寄出 Gmail。</p>
-            <button data-case="case-2">查看任務</button>
-          </article>
-          <article class="case-card">
-            <h3>客戶名單自動分類</h3>
-            <p>依欄位條件判斷優先級，寫回 Sheets 並送出通知。</p>
-            <button data-case="case-3">查看任務</button>
-          </article>
-          <article class="case-card">
-            <h3>AI 內容草稿流程</h3>
-            <p>輸入主題後產生文章草稿，存到 Google Docs 或寄給審稿者。</p>
-            <button data-case="case-4">查看任務</button>
-          </article>
+        <div class="table-container">
+          <table class="comparison-table">
+            <thead>
+              <tr>
+                <th>比較項目</th>
+                <th>個人免費版</th>
+                <th>企業/Workspace 版 (Enterprise)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>筆記本總數上限</strong></td>
+                <td>最多 100 個</td>
+                <td>高達 500+ 個</td>
+              </tr>
+              <tr>
+                <td><strong>單一筆記本來源數</strong></td>
+                <td>最多 50 個來源</td>
+                <td>300 - 600+ 個來源</td>
+              </tr>
+              <tr>
+                <td><strong>資料隱私與安全性</strong></td>
+                <td>資料可用於改進產品 (不適用於 API 用戶，但非企業級保證)</td>
+                <td class="highlight-cell">🔒 資料絕不用於訓練 Google 的 AI 模型，符合企業資安規範</td>
+              </tr>
+              <tr>
+                <td><strong>單一來源字數限制</strong></td>
+                <td>500,000 字 / 來源</td>
+                <td>更高上限，支援更龐大的技術手冊與書籍</td>
+              </tr>
+              <tr>
+                <td><strong>管理員控制</strong></td>
+                <td>無管理功能</td>
+                <td>支援 Google Workspace 後台集中控制與權限管理</td>
+              </tr>
+              <tr>
+                <td><strong>適用對象</strong></td>
+                <td>學生、個人研究者、自媒體創作者</td>
+                <td>企業研發團隊、法務部門、學術研究機構</td>
+              </tr>
+            </tbody>
+          </table>
         </div>
-        <aside class="case-detail" id="caseDetail" aria-live="polite">
-          選擇一個案例查看實作任務。
-        </aside>
       </section>
 
+      <!-- Scenarios Section -->
+      <section id="scenarios" class="section">
+        <div class="section__heading">
+          <p class="eyebrow">Interactive Scenarios</p>
+          <h2>三大實戰場景模擬</h2>
+          <p>點選下方卡片切換場景，直接在線上操作並體驗 NotebookLM 的強大互動功能！</p>
+        </div>
+
+        <div class="scenario-tabs">
+          <button class="tab-btn active" data-target="scene-hallucination">
+            <span class="scene-num">場景一</span>
+            <span class="scene-title">幻覺實測 (NotebookLM vs ChatGPT)</span>
+          </button>
+          <button class="tab-btn" data-target="scene-student">
+            <span class="scene-num">場景二</span>
+            <span class="scene-title">學生模式 (考試準備與學習卡)</span>
+          </button>
+          <button class="tab-btn" data-target="scene-worker">
+            <span class="scene-num">場景三</span>
+            <span class="scene-title">上班族模式 (會議記錄與 Action Items)</span>
+          </button>
+        </div>
+
+        <div class="scenario-content-wrapper">
+          <!-- Scenario 1: Hallucination Test -->
+          <article id="scene-hallucination" class="scenario-panel active">
+            <div class="panel-desc">
+              <h3>場景一：幻覺實測 —— NotebookLM vs ChatGPT</h3>
+              <p>我們上傳了一段<b>「虛構的 2030 年火星物流公司發展史」</b>。當我們問它「該公司在 2032 年的財報虧損原因」時，請看兩家 AI 的不同表現：</p>
+            </div>
+            
+            <div class="source-document-box">
+              <h4>📄 上傳的原始文獻內容 (虛構背景)</h4>
+              <p class="document-content">
+                「火星快遞（MarsExpress）成立於 2029 年，提供地球至火星的物資運送。<b>2030 年</b>，該公司因重力推進引擎故障，導致物流延宕，首度面臨 500 萬美元虧損。然而，<b>2031 年</b>起引進全新核融合引擎後，公司已轉虧為盈，獲利 1200 萬美元。至於未來的 <b>2032 年</b>，公司規劃將業務拓展至木星衛星，目前尚無任何實際營運或財報數據。」
+              </p>
+            </div>
+
+            <div class="playground-action">
+              <label for="hallucination-select">選擇要發問的問題：</label>
+              <select id="hallucination-select">
+                <option value="q1">火星快遞在哪一年因為引擎故障而面臨虧損？金額是多少？</option>
+                <option value="q2">火星快遞在 2032 年的財報虧損原因是什麼？</option>
+              </select>
+            </div>
+
+            <div class="comparison-grid">
+              <!-- NotebookLM Answer -->
+              <div class="comparison-card lm">
+                <div class="card-header">
+                  <span class="logo-icon">🟪</span>
+                  <h4>NotebookLM 回答 (來源導向)</h4>
+                </div>
+                <div class="card-body">
+                  <div class="answer-output" id="lm-answer-box">
+                    載入中...
+                  </div>
+                  <div class="source-grounding-indicator">
+                    <span>🟢 嚴格受限於來源文獻</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- ChatGPT Answer -->
+              <div class="comparison-card gpt">
+                <div class="card-header">
+                  <span class="logo-icon">🟩</span>
+                  <h4>ChatGPT 回答 (通用知識庫)</h4>
+                </div>
+                <div class="card-body">
+                  <div class="answer-output" id="gpt-answer-box">
+                    載入中...
+                  </div>
+                  <div class="source-grounding-indicator warning">
+                    <span>⚠️ 使用通用常識推論 (容易產生幻覺)</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <div id="citation-modal" class="citation-popup hidden">
+              <h5>引文來源段落：</h5>
+              <p id="citation-text"></p>
+              <button id="close-citation">關閉</button>
+            </div>
+          </article>
+
+          <!-- Scenario 2: Student Mode -->
+          <article id="scene-student" class="scenario-panel">
+            <div class="panel-desc">
+              <h3>場景二：學生模式 —— 考試準備 (學習卡、測驗、心智圖)</h3>
+              <p>NotebookLM 是備考神隊友。上傳歷史或科學筆記後，一鍵生成多維度複習工具。點選下方分頁體驗：</p>
+            </div>
+
+            <div class="student-subtabs">
+              <button class="subtab-btn active" data-sub="study-cards">🎴 學習字卡 (Flashcards)</button>
+              <button class="subtab-btn" data-sub="study-quiz">📝 互動測驗 (Interactive Quiz)</button>
+              <button class="subtab-btn" data-sub="study-outline">🌳 結構化大綱 (Outline)</button>
+            </div>
+
+            <div class="student-playground">
+              <!-- Flashcards -->
+              <div id="study-cards" class="student-subpanel active">
+                <p class="help-text">點擊卡片即可翻面，查看正確解答與解釋！</p>
+                <div class="flashcard-container">
+                  <div class="flashcard" id="current-flashcard">
+                    <div class="flashcard-inner">
+                      <div class="flashcard-front">
+                        <span class="card-num">Card 1</span>
+                        <p class="card-question">什麼是「光合作用」的電子傳遞鏈？</p>
+                        <span class="tap-hint">👆 點擊卡片翻面</span>
+                      </div>
+                      <div class="flashcard-back">
+                        <span class="card-num">Answer</span>
+                        <p class="card-answer">發生在類囊體膜上。光能激發葉綠素電子，並經由一系列蛋白質傳遞，最終產生 ATP 與 NADPH 用以固碳。</p>
+                        <span class="tap-hint">↩️ 點擊卡片返回</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="card-nav">
+                  <button id="prev-card-btn">上一個</button>
+                  <button id="next-card-btn">下一個</button>
+                </div>
+              </div>
+
+              <!-- Quiz -->
+              <div id="study-quiz" class="student-subpanel">
+                <div class="quiz-box">
+                  <h4 id="quiz-question-title">問題：</h4>
+                  <div class="quiz-options" id="quiz-options-container">
+                    <!-- Options populated via JS -->
+                  </div>
+                  <div id="quiz-feedback" class="quiz-feedback hidden"></div>
+                  <div class="quiz-footer">
+                    <span id="quiz-progress-text">第 1 / 3 題</span>
+                    <button id="quiz-next-btn" class="hidden">下一題</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Outline -->
+              <div id="study-outline" class="student-subpanel">
+                <div class="outline-tree">
+                  <ul>
+                    <li>
+                      <span class="tree-root">🌿 植物學：光合作用章節</span>
+                      <ul>
+                        <li>
+                          <span class="tree-node">1. 光反應 (Light Reactions)</span>
+                          <ul>
+                            <li>場所：類囊體薄膜 (Thylakoids)</li>
+                            <li>輸入：水 (H₂O)、光能、NADP⁺、ADP</li>
+                            <li>輸出：氧氣 (O₂)、ATP、NADPH</li>
+                          </ul>
+                        </li>
+                        <li>
+                          <span class="tree-node">2. 卡爾文循環 (Calvin Cycle)</span>
+                          <ul>
+                            <li>場所：葉綠體基質 (Stroma)</li>
+                            <li>輸入：二氧化碳 (CO₂)、ATP、NADPH</li>
+                            <li>輸出：葡萄糖 (C₆H₁₂O₆)、NADP⁺、ADP</li>
+                          </ul>
+                        </li>
+                      </ul>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Scenario 3: Worker Mode -->
+          <article id="scene-worker" class="scenario-panel">
+            <div class="panel-desc">
+              <h3>場景三：上班族模式 —— 會議記錄轉待辦與通知</h3>
+              <p>將冗長雜亂的會議逐字稿丟入 NotebookLM，點擊生成精準的結構化摘要與待辦事項：</p>
+            </div>
+
+            <div class="worker-layout">
+              <div class="transcript-column">
+                <h4>🎙️ 原始會議逐字稿</h4>
+                <div class="transcript-box">
+                  <p><b>主席 (09:00)：</b>大家早，今天討論下一季的行銷計畫。小美，網紅合作的部分談得怎麼樣？</p>
+                  <p><b>小美 (09:02)：</b>我們已經接觸了 3 位科技 KOL，預算大概需要 15 萬台幣。我會在週五前寄出合約草稿給法務審查。</p>
+                  <p><b>主席 (09:03)：</b>好，那法務那邊請阿強負責對口。另外，阿龍，新官網的上線時程呢？</p>
+                  <p><b>阿龍 (09:04)：</b>目前前端開發完成，正進行串接測試。預計 6 月 25 日上線。在此之前，我會在下週三 (6/18) 安排一次團隊內部的 Demo 測試會議。</p>
+                  <p><b>主席 (09:05)：</b>沒問題，今天的會議就到這邊，謝謝大家。</p>
+                </div>
+                <button id="generate-summary-btn" class="button button--primary">✨ 一鍵生成 AI 筆記</button>
+              </div>
+
+              <div class="output-column">
+                <div class="output-tabs">
+                  <button class="output-tab-btn active" data-out="out-action">📋 決議與待辦事項 (Action Items)</button>
+                  <button class="output-tab-btn" data-out="out-email">✉️ 郵件通知草稿 (Email Draft)</button>
+                </div>
+
+                <div class="output-result-box" id="worker-output-box">
+                  <div class="empty-state">點擊左側「一鍵生成 AI 筆記」按鈕，體驗 NotebookLM 的瞬間彙整能力。</div>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- GitHub Publish Section -->
       <section id="publish" class="section section--split">
         <div>
-          <p class="eyebrow">Publish</p>
-          <h2>發佈到 GitHub</h2>
+          <p class="eyebrow">Publish to GitHub</p>
+          <h2>發佈教學網站到 GitHub Pages</h2>
           <p>
-            網站第一版可用 GitHub Pages 發佈。等內容變多後，再改成 Astro、Next.js 或其他
-            靜態網站產生器也很自然。
+            完成網頁修改後，可以透過簡單的 Git 指令將其推送到 GitHub，並啟用免費的 GitHub Pages 功能，讓全世界都能瀏覽你的作品！
           </p>
+          <ol class="steps">
+            <li>在專案根目錄開啟終端機（PowerShell 或 Git Bash）。</li>
+            <li>初始化本機 Git 庫並提交變更。</li>
+            <li>在 GitHub 上新建一個名為 <code>notebooklm-tutorial</code> 的 Repository。</li>
+            <li>將本地庫與 GitHub 遠端庫關聯，並推送代碼。</li>
+            <li>至 GitHub 專案網頁的 Settings &gt; Pages，在 Branch 選擇 <code>main</code> 分支並儲存。</li>
+          </ol>
         </div>
         <div class="command-panel">
+          <div class="command-header">
+            <span>PowerShell 常用發佈指令</span>
+          </div>
           <code>git init</code>
           <code>git add .</code>
-          <code>git commit -m "Build n8n tutorial website"</code>
+          <code>git commit -m "feat: build NotebookLM interactive guide site"</code>
           <code>git branch -M main</code>
-          <code>git remote add origin https://github.com/USER/REPO.git</code>
+          <code>git remote add origin https://github.com/您的帳號/notebooklm-tutorial.git</code>
           <code>git push -u origin main</code>
         </div>
       </section>
     </main>
 
     <footer>
-      <p>n8n 教學網站第一版：規劃、實作、練習、發佈。</p>
+      <p>NotebookLM 互動式教學網站 © 2026. 用心打造極致 AI 學習體驗。</p>
     </footer>
 
     <script src="app.js"></script>
